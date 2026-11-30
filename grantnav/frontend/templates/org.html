@@ -197,10 +197,10 @@ jQuery(function ($) {
       search: 'Search Recipients'
     },
     ajax: {
-      url: "{% url 'funder_recipients_datatables' %}",
+      url: document.getElementById('recipients_datatable').dataset.tableUrl,
       data: function (d) {
         d.funder_id = document.getElementById('orgIDs').textContent;
-        d.currency = '{{funder.stats_by_currency.0.currency|escapejs}}';
+        d.currency = document.getElementById('recipients_datatable').dataset.funderCurrency;
       }
     },
     columns: [

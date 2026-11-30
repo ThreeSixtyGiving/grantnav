@@ -218,6 +218,7 @@
 {% endblock %}
 
 {% block extra_scripts %}
+{{ now "12/Y" | json_script: "end-date" }}
 
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -577,7 +578,7 @@ $(function () {
   $('#datepicker').datepicker({
     format: 'mm/yyyy',
     startDate: '01/1990',
-    endDate: '{% now "12/Y" %}',
+    endDate: document.getElementById('end-date').textContent,
     startView: 2,
     minViewMode: 1,
     maxViewMode: 2,

@@ -26,7 +26,7 @@
     */
     if (!document.getElementById('text-query-input').value) {
       e.preventDefault();
-      window.location.href = "{% url 'search' %}";
+      window.location.href = document.body.dataset.searchPath;
     }
   });
 </script>

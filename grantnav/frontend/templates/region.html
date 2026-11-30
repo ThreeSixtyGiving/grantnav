@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="table table--zebra">
-        <table class="table table--zebra table--secondary dt-responsive full-width" id="grants_datatable">
+        <table class="table table--zebra table--secondary dt-responsive full-width" id="grants_datatable" data-table-url="{% url 'grants_datatables' %}" data-region-name="{% region | escapejs %}">
           <thead>
           <tr>
             <th>Title</th>
@@ -103,9 +103,9 @@ jQuery(function ($) {
           search: 'Search All Fields'
         },
         ajax: {
-          url: "{% url 'grants_datatables' %}",
+          url: document.getElementById('grants_datatable').dataset.tableUrl,
           data: function (d) {
-            d.recipientRegionName = '{{region|escapejs}}';
+            d.recipientDistrictName = document.getElementById('grants_datatable').dataset.regionName;
           }
         },
         columns: [
