@@ -871,13 +871,14 @@ def search(request, template_name="pages/search.html"):
         context['json_query'] = json.dumps(json_query)
         context['query'] = json_query
 
-        if (view_mode := request.GET.get('view_mode')):
-            request.session['view_mode'] = view_mode
-            context['view_mode'] = view_mode
-        elif 'view_mode' in request.session.keys():
-            context['view_mode'] = request.session['view_mode']
-        else:
-            context['view_mode'] = 'cards'
+        # Suspect this might not be required due to JavaScript changes.
+        # if (view_mode := request.GET.get('view_mode')):
+        #     request.session['view_mode'] = view_mode
+        #     context['view_mode'] = view_mode
+        # elif 'view_mode' in request.session.keys():
+        #     context['view_mode'] = request.session['view_mode']
+        # else:
+        #     context['view_mode'] = 'cards'
 
         current_currency = None
         existing_currency = None

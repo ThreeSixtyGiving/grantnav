@@ -41,7 +41,7 @@
         Object.keys(filtersApplied).length === 0) {
        e.preventDefault();
        // eslint-disable-next-line
-      window.location.href= '{% url "search" %}';
+      window.location.href= document.body.dataset.searchPath;
      }
 });
 </script>

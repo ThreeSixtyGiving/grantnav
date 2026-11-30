@@ -53,7 +53,7 @@
     </style>
 
     </head>
-    <body>
+    <body data-search-path="{% url 'search' %}">
         <!--[if lt IE 8]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
@@ -77,13 +77,11 @@
     {% include "components/base/subscribe.html"%}
     {% include "components/base/footer.html" %}
     <script>
-      const searchPath = '{% url "search" %}';
-
       document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           const links = document.getElementsByTagName('a');
           for (const link of links) {
-            if (link.href.startsWith(window.location.origin + searchPath)) {
+            if (link.href.startsWith(window.location.origin + document.body.dataset.searchPath)) {
               try {
                 const url = new URL(link.href);
                 url.searchParams.set('a', '1');

@@ -1,3 +1,4 @@
+{{ matomo.cookie_domain|json_script:"matomo-cookie-domain" }}
 <script type="text/javascript">
   function hideCookieConsentDialog (hide) {
     if (hide) {
@@ -9,7 +10,7 @@
 
   // eslint-disable-next-line no-unused-vars
   function noCookieConsent () {
-    document.cookie = 'noEnhancedAnalytics=1; max-age=7776000; domain={{ matomo.cookie_domain }}';
+    document.cookie = `noEnhancedAnalytics=1; max-age=7776000; domain=${document.getElementById('matomo-cookie-domain').textContent}`;
   }
 
   document.addEventListener('DOMContentLoaded', function () {

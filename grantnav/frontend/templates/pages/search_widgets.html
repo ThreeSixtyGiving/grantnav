@@ -574,10 +574,11 @@ $(function () {
     $('.filter-search-box').select2('close');
   });
 
+  const now = new Date(Date.now());
   $('#datepicker').datepicker({
     format: 'mm/yyyy',
     startDate: '01/1990',
-    endDate: '{% now "12/Y" %}',
+    endDate: `12/${now.getFullYear()}`,
     startView: 2,
     minViewMode: 1,
     maxViewMode: 2,

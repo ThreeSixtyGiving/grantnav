@@ -1,4 +1,5 @@
 {% load get_current_sort from frontend %}
+{% load static %}
 
 <style scoped>
 .remove-order-button:after {
@@ -31,6 +32,9 @@
 </script>
 
 {{ widget|default:False|json_script:"is-widget-status" }}
+{{ query|get_current_sort|json_script:"current-sort" }}
+{% url 'search.widgets_api' as search_widgets_api %}
+{{ search_widgets_api|json_script:"search-widgets-api-url" }}
 
 <script>
 const params = new URLSearchParams(window.location.search);
@@ -56,7 +60,7 @@ function truncate (string, len) {
 }
 
 function getSortValue () {
-  switch ('{{ query|get_current_sort }}') {
+  switch (document.getElementById('current-sort').textContent) {
     case '_score desc':
       return [[0, 'desc']];
     case 'amountAwarded desc':
@@ -174,7 +178,7 @@ jQuery(function ($) {
       info: '_START_ to _END_ of _TOTAL_'
     },
     ajax: {
-      url: "{% url 'search.widgets_api' %}" + window.location.search
+      url: JSON.parse(document.getElementById('search-widgets-api-url').textContent) + window.location.search
     },
     columns: getColumns()
   });

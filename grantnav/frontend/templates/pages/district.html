@@ -61,7 +61,7 @@
         </div>
       </div>
       <div class="table table--zebra">
-        <table class="table--primary table--zebra dt-responsive" id="grants_datatable" width="100%">
+        <table class="table--primary table--zebra dt-responsive" id="grants_datatable" width="100%" data-table-url="{% url 'grants_datatables' %}" data-district-name="{% district | escapejs %}">
             <thead>
               <tr>
                 <th>Title</th>
@@ -91,7 +91,7 @@
    <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.0.2/js/dataTables.responsive.min.js"></script>
    <script type="text/javascript" src="https://cdn.datatables.net/scroller/1.4.1/js/dataTables.scroller.min.js"></script>
 
-   <script>
+  <script>
     function truncate (string, len) {
       if (string.length > len) { return string.substring(0, len) + '...'; } else { return string; }
     }
@@ -114,9 +114,9 @@ jQuery(function ($) {
           search: 'Search All Fields'
         },
         ajax: {
-          url: "{% url 'grants_datatables' %}",
+          url: document.getElementById('grants_datatable').dataset.tableUrl,
           data: function (d) {
-            d.recipientDistrictName = '{{district|escapejs}}';
+            d.recipientDistrictName = document.getElementById('grants_datatable').dataset.districtName;
           }
         },
         columns: [
