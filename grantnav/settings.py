@@ -187,6 +187,10 @@ USE_TZ = True
 STATIC_URL = env('STATIC_URL')
 STATIC_ROOT = env('STATIC_ROOT')
 
+if DEBUG:
+    import mimetypes
+    mimetypes.add_type("application/javascript", ".js", True)
+
 # Logging
 
 LOGGING = {
