@@ -51,8 +51,10 @@ let dom;
 const settings = JSON.parse($('#script-settings').text());
 
 $(window).resize(function () {
-  $('#search_grants_datatable').DataTable().responsive.recalc();
-  $('#search_grants_datatable').DataTable().columns.adjust();
+  const tableElement = document.getElementById("search_grants_datatable");
+  const dt = new DataTable(tableElement, { retrieve: true });
+  dt.responsive.recalc();
+  dt.columns.adjust();
 });
 
 function truncate (string, len) {

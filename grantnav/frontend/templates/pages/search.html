@@ -147,20 +147,23 @@ function formatDropdownItem (item) {
 $(document).ready(function () {
   const query = window.location.search;
   const urlParams = new URLSearchParams(query);
+  const tableElement = document.getElementById("search_grants_datatable");
+  const dt = new DataTable(tableElement, { retrieve: true });
+
   if (urlParams.get('view_mode') === 'card') {
     $('input[type=radio][name=results-switcher][value="card"]').prop('checked', true);
     $('.card-view').css('display', 'block');
     $('.table-view').css('display', 'none');
     $('.results-title__subtitle').css('display', 'inline');
-    $('#search_grants_datatable').DataTable().responsive.recalc();
-    $('#search_grants_datatable').DataTable().columns.adjust();
+    dt.responsive.recalc();
+    dt.columns.adjust();
   } else if (urlParams.get('view_mode') === 'table') {
     $('input[type=radio][name=results-switcher][value="table"]').prop('checked', true);
     $('.card-view').css('display', 'none');
     $('.table-view').css('display', 'flex');
     $('.results-title__subtitle').css('display', 'none');
-    $('#search_grants_datatable').DataTable().responsive.recalc();
-    $('#search_grants_datatable').DataTable().columns.adjust();
+    dt.responsive.recalc();
+    dt.columns.adjust();
   } else {
     $('input[type=radio][name=results-switcher][value="card"]').prop('checked', true);
   }

@@ -114,7 +114,7 @@
     {% elif funder.aggregate.currencies.keys|length > 1 %}
     <p>{{org_names.0}} makes grants in {{funder.stats_by_currency|length}} currencies.</p>
 
-    <table class="table table--zebra dt-responsive generic_datatables" style="width: 100%">
+    <table id="org-funder-datatable-0" class="table table--zebra dt-responsive" style="width: 100%">
         <thead>
           <tr>
             <th class="all">Currency</th>
