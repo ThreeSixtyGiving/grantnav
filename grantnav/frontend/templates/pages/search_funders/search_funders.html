@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% load frontend %}
 {% load static %}
-{% block subtitle %} - Search Recipients{% endblock %}
+{% block subtitle %} - Search Funders{% endblock %}
 
 {% block header %}
-  <h1 class="screen-reader-only">360Giving GrantNav Recipient Organisations Search</h1>
-  {% include 'components/recipient-search-block.html' %}
+  <h1 class="screen-reader-only">360Giving GrantNav Funder Search</h1>
+  {% include 'pages/search_funders/_partials/funder-search-block.html' %}
 {% endblock %}
 
 {% block main_content %}
@@ -21,33 +21,33 @@
         {% endif %}
       </div>
       {% if results and results.hits.hits %}
-        <div class="grantnav-search__content">
+      <div class="grantnav-search__content">
 
-          <div class="pull-right">
-            <a class="alert-tag alert-tag--anchor" href="https://www.360giving.org/explore/before-you-start/what-to-look-for/#org-id">
-              <span class="alert-tag__icon">
-                {% include 'tokens/info-icon.html' %}
-              </span>
-              <span class="alert-tag__content">Learn more about organisations</span>
-            </a>
-          </div>
+        <div class="pull-right">
+          <a class="alert-tag alert-tag--anchor" href="https://www.360giving.org/explore/before-you-start/what-to-look-for/#org-id">
+            <span class="alert-tag__icon">
+              {% include 'tokens/info-icon.html' %}
+            </span>
+            <span class="alert-tag__content">Learn more about organisations</span>
+          </a>
+        </div>
 
-          <div class="search-summary-description">
-            Your search ‘{{ text_query }}’ returned {{ results.hits.total|get_amount }} recipients.
-          </div>
+        <div class="search-summary-description">
+          Your search ‘{{ text_query }}’ returned {{ results.hits.total|get_amount }} funders.
+        </div>
 
-          <div class="spacer-3"></div>
-          <div class="box box--teal">
-            <h3 class="box__heading">Where is this data from?</h3>
-            <p>This data was published in the 360Giving Data Standard, with additional data including organisation identifiers and
-              names added via <a href="https://findthatcharity.uk">FindThatCharity</a>.</p>
-          </div>
+        <div class="spacer-3"></div>
+        <div class="box box--teal">
+          <h3 class="box__heading">Where is this data from?</h3>
+          <p>This data was published in the 360Giving Data Standard, with additional data including organisation identifiers and
+            names added via <a href="https://findthatcharity.uk">FindThatCharity</a>.</p>
+        </div>
 
           {# include 'components/search-summary-box.html' #}
 
           <h2 class="results-title">
             <span>Search results</span>
-            <span class="results-title__subtitle">(Displaying {{ results.hits.total|get_amount }} recipients - {% for page in pages%}{% if page.active%}page {{ page.label }} of {{ total_pages }}{% endif%}{% endfor %})</span>
+            <span class="results-title__subtitle">(Displaying {{ results.hits.total|get_amount }} funders - {% for page in pages%}{% if page.active%}page {{ page.label }} of {{ total_pages }}{% endif%}{% endfor %})</span>
           </h2>
 
           {% if selected_facets %}
@@ -60,7 +60,7 @@
 
           <section class="grantnav-search__content--results">
           {% for result in results.hits.hits %}
-            {% include 'components/recipient-search-result.html' with result=result %}
+            {% include 'pages/search_funders/_partials/funder-search-result.html' with result=result %}
           {% endfor %}
           </section>
 
@@ -80,15 +80,15 @@
               <div class="spacer-4"></div>
             {% endif %}
 
-            <p>Your search - <strong>"{{text_query}}"</strong> - did not match any recipient records.<br>Try something like</p>
+            <p>Your search - <strong>"{{text_query}}"</strong> - did not match any funder records.<br>Try something like</p>
             <ul>
               <li>Using more general terms</li>
               <li>Checking your spelling</li>
               <li>Removing some filters</li>
-              <li><a href="{% url 'funders' %}{{view.request.GET}}?{{request.META.QUERY_STRING}}">Searching funders</a></li>
+              <li><a href="{% url 'recipients' %}{{view.request.GET}}?{{request.META.QUERY_STRING}}">Searching recipients</a></li>
               <li><a href="{% url 'search' %}{{view.request.GET}}?{{request.META.QUERY_STRING}}">Searching grants</a></li>
             </ul>
-            <p>Or <a href="{% url 'recipients' %}">clear the search</a>.</p>
+           <p>Or <a href="{% url 'funders' %}">clear your search</a>.</p>
           </div>
       </div>
 

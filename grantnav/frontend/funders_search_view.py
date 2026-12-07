@@ -176,7 +176,7 @@ def search(request):
                 if settings.DEBUG:
                     warnings.warn(str(e))
                 context["search_error"] = True
-                return render(request, "search_funders.html", context=context)
+                return render(request, "pages/search_funders/search_funders.html", context=context)
             raise
 
         for hit in results["hits"]["hits"]:
@@ -223,4 +223,4 @@ def search(request):
 
         get_dropdown_filters(context)
 
-        return render(request, "search_funders.html", context=context)
+        return render(request, "pages/search_funders/search_funders.html", context=context)

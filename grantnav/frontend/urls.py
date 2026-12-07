@@ -11,7 +11,7 @@ from django.views.generic import RedirectView
 urlpatterns = [
     path('', views.home, name='home'),
     path('search', views.search, name='search'),
-    path('widgets', views.search, {'template_name': 'search_widgets.html'}, name='search.widgets'),
+    path('widgets', views.search, {'template_name': 'pages/search_widgets.html'}, name='search.widgets'),
     path('widget-render/tabular', views.search_wrapper_xframe_exempt, {'template_name': 'widgets/tabular_grants.html'}, name='widgets.tabular'),
     path('widget-render/amount_graph', views.search_wrapper_xframe_exempt, {'template_name': 'widgets/amount_graph.html'}, name='widgets.amount_graph'),
     path('widget-render/date_graph', views.search_wrapper_xframe_exempt, {'template_name': 'widgets/date_graph.html'}, name='widgets.date_graph'),
@@ -38,9 +38,9 @@ urlpatterns = [
     re_path(r'^district/(.*)\.csv$', views.district, name='district.csv'),
     re_path(r'^district/(.*)\.json$', views.district, name='district.json'),
     path('datasets/', views.datasets, name='datasets'),
-    path('terms', TemplateView.as_view(template_name='terms.html'), name='terms'),
+    path('terms', TemplateView.as_view(template_name='pages/terms.html'), name='terms'),
     path('about', TemplateView.as_view(
-        template_name='about.html', extra_context={'git_revision': get_git_revision()}
+        template_name='pages/about.html', extra_context={'git_revision': get_git_revision()}
     ), name='about'),
     path('search_custom.csv', user_csv_layout.process, name="custom_download"),
     # Redirects

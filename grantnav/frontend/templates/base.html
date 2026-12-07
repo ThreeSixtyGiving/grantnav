@@ -24,7 +24,7 @@
         <link rel="stylesheet" href="{% static 'css/survey.css'%}">
         {% endif %}
 
-        {% include "components/analytics-js.html.j2" %}
+        {% include "components/base/analytics-js.html.j2" %}
 
         <noscript>
           <style>
@@ -34,7 +34,7 @@
           </style>
         </noscript>
 
-    {% include "components/favicons.html" %}
+    {% include "components/base/favicons.html" %}
 
 
     {# temp workaround for hardcoded background-url values in 360-ds which don't pick up dynamic static location #}
@@ -58,8 +58,8 @@
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
 
-    {% include "components/universal-nav-bar.html" %}
-    {% include "components/nav-bar.html" %}
+    {% include "components/base/universal-nav-bar.html" %}
+    {% include "components/base/nav-bar.html" %}
 
     <header class="layout__header">
     {% block header %}{% endblock %}
@@ -69,13 +69,13 @@
     {% block main_content %}{% endblock %}
     </main>
     {% if not disable_cookie_popup %}
-    {% include "components/cookie-consent.html" %}
+    {% include "components/base/cookie-consent.html" %}
     {% endif %}
     {% if not disable_survey_popup %}
-    {% include "components/survey-popup.html" %}
+    {% include "components/base/survey-popup.html" %}
     {% endif %}
-    {% include "components/subscribe.html"%}
-    {% include "components/footer.html" %}
+    {% include "components/base/subscribe.html"%}
+    {% include "components/base/footer.html" %}
     <script>
       const searchPath = '{% url "search" %}';
 

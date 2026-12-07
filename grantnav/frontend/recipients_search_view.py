@@ -162,7 +162,7 @@ def search(request):
         except elasticsearch.exceptions.RequestError as e:
             if e.error == "search_phase_execution_exception":
                 context["search_error"] = True
-                return render(request, "search_recipients.html", context=context)
+                return render(request, "pages/search_recipients/search_recipients.html", context=context)
             raise
 
         for hit in results["hits"]["hits"]:
@@ -207,4 +207,4 @@ def search(request):
 
         get_dropdown_filters(context)
 
-        return render(request, "search_recipients.html", context=context)
+        return render(request, "pages/search_recipients/search_recipients.html", context=context)

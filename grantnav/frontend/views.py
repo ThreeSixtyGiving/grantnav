@@ -477,7 +477,7 @@ def home(request):
     context = {}
     context['results'] = results
 
-    return render(request, "home.html", context=context)
+    return render(request, "pages/home.html", context=context)
 
 
 def add_advanced_search_information_in_context(context):
@@ -652,7 +652,7 @@ def create_parameters_from_json_query(json_query, **extra_parameters):
 
 
 @xframe_options_exempt
-def search_wrapper_xframe_exempt(request, template_name="search.html"):
+def search_wrapper_xframe_exempt(request, template_name="pages/search.html"):
     response = search(request, template_name)
     return response
 
@@ -696,7 +696,7 @@ def reorder_recipient_org_age_when_awarded(context):
     context["results"]["aggregations"]["orgAgeWhenAwarded"]["buckets"] = ordered
 
 
-def search(request, template_name="search.html"):
+def search(request, template_name="pages/search.html"):
     [result_format, results_size] = get_request_type_and_size(request)
 
     context = {}
@@ -861,7 +861,7 @@ def search(request, template_name="search.html"):
         except elasticsearch.exceptions.RequestError as e:
             if e.error == 'search_phase_execution_exception':
                 context['search_error'] = True
-                return render(request, "search.html", context=context)
+                return render(request, "pages/search.html", context=context)
             raise
 
         for hit in results['hits']['hits']:
@@ -1112,7 +1112,7 @@ def grant(request, grant_id):
     if request.GET.get("json"):
         return JsonResponse({"grants": context["grants"]})
 
-    return render(request, "grant.html", context=context)
+    return render(request, "pages/grant.html", context=context)
 
 
 def augment_org(org):
@@ -1285,7 +1285,7 @@ def org(request, org_id):
                "requested_org_id": org_id,
                }
 
-    return render(request, "org.html", context=context)
+    return render(request, "pages/org/org.html", context=context)
 
 
 def funder_recipients_datatables(request):
@@ -1564,7 +1564,7 @@ def region(request, region):
     context['results'] = results
     context['region'] = region
 
-    return render(request, "region.html", context=context)
+    return render(request, "pages/region.html", context=context)
 
 
 def district(request, district):
@@ -1596,7 +1596,7 @@ def district(request, district):
     context['results'] = results
     context['district'] = district
 
-    return render(request, "district.html", context=context)
+    return render(request, "pages/district.html", context=context)
 
 
 def get_funders_for_datasets(datasets):
@@ -1628,7 +1628,7 @@ def funder(request, funder_id):
 
 def datasets(request):
     get_funders_for_datasets(provenance.datasets)
-    return render(request, "datasets.html", context={
+    return render(request, "pages/datasets.html", context={
         'publishers': provenance.by_publisher.values(),
         'datasets': provenance.datasets,
     })
