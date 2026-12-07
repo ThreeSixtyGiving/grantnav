@@ -37,7 +37,7 @@
           <div class="grant-info-highlight__data--amount">{{grant.source|get_currency}}{{grant.source.amountAwarded|get_amount}}</div>
 
           <div class="grant-info-highlight__data--infographic">
-            {% include 'tokens/infographic-arrow.html' %}
+            <img src="{% static 'images/infographic-arrow.svg' %}"/>
           </div>
 
           <div class="grant-info-highlight__data--date"><time datetime="{{ grant.source.awardDate }}">{{grant.source.awardDate|get_date}}</time></div>
