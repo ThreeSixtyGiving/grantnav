@@ -21,7 +21,7 @@
           </div>
 
           <div class="grantnav-search__sidebar--filters">
-            {% include 'components/filter-wrapper.html' %}
+            {% include 'components/filters/filter-wrapper.html' %}
           </div>
         {% endif %}
       </div>
@@ -37,7 +37,7 @@
           {% include 'components/search-download/download-data.html' %}
 
           {% if selected_facets %}
-            {% include 'components/filter-summary.html' %}
+            {% include 'components/filters/filter-summary.html' %}
           {% endif %}
 
         <div class="card-view">
@@ -72,7 +72,7 @@
             <h1>No Results</h1>
 
             {% if selected_facets %}
-              {% include 'components/filter-summary.html' %}
+              {% include 'components/filters/filter-summary.html' %}
               <div class="spacer-4"></div>
             {% endif %}
 
