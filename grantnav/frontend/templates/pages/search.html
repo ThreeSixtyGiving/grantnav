@@ -27,11 +27,11 @@
       </div>
       {% if results and results.hits.hits %}
         <div class="grantnav-search__content">
-          {% include 'components/search-summary-description.html' %}
+          {% include 'components/search/search-summary-description.html' %}
 
-          {% include 'components/search-summary-box.html' %}
+          {% include 'components/search/search-summary-box.html' %}
 
-          {% include 'components/results-title.html' %}
+          {% include 'components/search/results-title.html' %}
 
 
           {% include 'components/search-download/download-data.html' %}
@@ -48,7 +48,7 @@
 
             <section class="grantnav-search__content--results">
             {% for result in results.hits.hits %}
-              {% include 'components/grant-search-result.html' with result=result %}
+              {% include 'components/search/grant-search-result.html' with result=result %}
             {% endfor %}
             </section>
 
