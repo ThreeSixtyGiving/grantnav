@@ -59,7 +59,7 @@
 
           <div class="table-view" style="display: none;">
             <section class="grantnav-search__content--results">
-              {% include 'components/grants_table.html' %}
+              {% include 'components/grants-table/grants_table.html' %}
             </section>
           </div>
 
@@ -103,14 +103,14 @@
 
 
 {% block extra_style %}
-{% include 'components/grants_table_styles.html' %}
+{% include 'components/grants-table/grants_table_styles.html' %}
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker3.standalone.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 {% endblock %}
 
 {% block extra_scripts %}
 
-{% include 'components/grants_table_scripts.html' %}
+{% include 'components/grants-table/grants_table_scripts.html' %}
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/URI.js/1.18.1/URI.min.js"></script>
