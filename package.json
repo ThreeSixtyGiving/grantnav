@@ -1,14 +1,16 @@
 {
   "devDependencies": {
-    "eslint": "^8.29.0",
-    "eslint-config-semistandard": "^17.0.0",
-    "eslint-config-standard": "^17.0.0",
-    "eslint-plugin-html": "^7.1.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-n": "^15.6.0",
-    "eslint-plugin-promise": "^6.1.1"
+    "eslint": "^10.16.0",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "eslint-plugin-html": "^8.2.1"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=22.13.x"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "dev": "node esbuild.config.mjs --watch",
+    "build": "node esbuild.config.mjs"
   }
 }

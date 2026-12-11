@@ -147,7 +147,6 @@ function formatDropdownItem (item) {
 $(document).ready(function () {
   const query = window.location.search;
   const urlParams = new URLSearchParams(query);
-  // eslint-disable-next-line no-constant-condition
   if (urlParams.get('view_mode') === 'card') {
     $('input[type=radio][name=results-switcher][value="card"]').prop('checked', true);
     $('.card-view').css('display', 'block');
@@ -155,7 +154,6 @@ $(document).ready(function () {
     $('.results-title__subtitle').css('display', 'inline');
     $('#search_grants_datatable').DataTable().responsive.recalc();
     $('#search_grants_datatable').DataTable().columns.adjust();
-  // eslint-disable-next-line no-constant-condition
   } else if (urlParams.get('view_mode') === 'table') {
     $('input[type=radio][name=results-switcher][value="table"]').prop('checked', true);
     $('.card-view').css('display', 'none');
@@ -400,7 +398,6 @@ $(function () {
 });
 
 /* filterElements is used by filter-list-generic-checkboxes template which gets included in this template */
-// eslint-disable-next-line no-unused-vars
 function filterElements (event, selector) {
   const inputText = event.srcElement.value;
   const elements = document.querySelectorAll(selector);
