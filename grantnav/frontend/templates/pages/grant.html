@@ -156,11 +156,7 @@
     </div>
 
     <div class="spacer-2">
-      <button class="button" onClick='
-        var section = $("#additional-data-section");
-        section.toggle();
-        $(this).text(section.is(":visible") ? "Hide Additional Data" : "Show Additional Data");
-      '>
+      <button class="button" data-component="show-hide-additional-data-button">
         Show Additional Data
       </button>
     </div>

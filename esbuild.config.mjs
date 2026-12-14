@@ -2,7 +2,8 @@ import esbuild from 'esbuild';
 
 const config = {
     entryPoints: [
-        'grantnav/frontend/ts/datatables.ts'
+        'grantnav/frontend/ts/datatables.ts',
+        'grantnav/frontend/ts/pages/base.ts'
     ],
     bundle: true,
     outdir: 'grantnav/frontend/static/js',

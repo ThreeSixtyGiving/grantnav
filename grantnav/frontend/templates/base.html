@@ -52,6 +52,8 @@
     }
     </style>
 
+    <script type="module" src="{% static 'js/base.js' %}" defer></script>
+
     </head>
     <body data-search-path="{% url 'search' %}">
         <!--[if lt IE 8]>
@@ -74,26 +76,8 @@
     {% if not disable_survey_popup %}
     {% include "components/base/survey-popup.html" %}
     {% endif %}
-    {% include "components/base/subscribe.html"%}
-    {% include "components/base/footer.html" %}
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        setTimeout(() => {
-          const links = document.getElementsByTagName('a');
-          for (const link of links) {
-            if (link.href.startsWith(window.location.origin + document.body.dataset.searchPath)) {
-              try {
-                const url = new URL(link.href);
-                url.searchParams.set('a', '1');
-                link.href = url.toString();
-              } catch (e) {
-                console.error('Error processing link href:', link.href, e);
-              }
-            }
-          }
-        }, 500); // 500 milliseconds delay
-      });
-    </script>
+    {% include "components/subscribe.html"%}
+    {% include "components/footer.html" %}
 
     <script
       src="https://code.jquery.com/jquery-3.6.3.min.js"
