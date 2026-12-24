@@ -49,7 +49,7 @@ django-environ==0.12.0
     # via -r requirements.in
 docopt==0.6.2
     # via coveralls
-elasticsearch==7.17.12
+elasticsearch==7.17.13
     # via -r requirements.in
 flake8==7.2.0
     # via -r requirements_dev.in
@@ -86,7 +86,7 @@ packaging==24.2
     #   wheel
 pathspec==1.1.1
     # via black
-pip-tools==7.4.1
+pip-tools==7.7.0
     # via -r requirements_dev.in
 platformdirs==4.3.7
     # via black
@@ -140,7 +140,7 @@ trio-websocket==0.12.2
     # via selenium
 typing-extensions==4.13.2
     # via selenium
-urllib3[socks]==1.26.20
+urllib3[socks]==2.8.1
     # via
     #   elasticsearch
     #   requests
