@@ -1,4 +1,4 @@
-FROM python:3.8
+FROM python:3.12
 
 RUN apt-get -qq -y update && apt-get -qq -y upgrade
 RUN apt-get install -y chromium netcat-traditional
