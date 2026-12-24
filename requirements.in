@@ -3,7 +3,7 @@ django-bootstrap3
 requests
 django-environ
 raven
-elasticsearch==7.17.12
+elasticsearch==7.17.13
 python-dateutil
 strict-rfc3339
 titlecase
